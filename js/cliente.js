@@ -1,40 +1,29 @@
-/**
- * Client Management Automation
- *
- * Centralized client data.
- * This file is responsible only for storing client records.
- */
+const CHAVE_ARMAZENAMENTO = "gestao360_clientes_v1";
 
-export const clients = [
-    {
-        id: 1,
-        name: "João Silva",
-        service: "Premium Service",
-        startDate: "2026-07-01",
-        expirationDate: "2026-07-30"
-    },
+/** Recupera os cadastros salvos neste navegador. */
+export function carregarClientes() {
+  try {
+    const dados = JSON.parse(localStorage.getItem(CHAVE_ARMAZENAMENTO) || "[]");
+    return Array.isArray(dados) ? dados : [];
+  } catch (erro) {
+    console.error("Não foi possível ler os clientes salvos:", erro);
+    return [];
+  }
+}
 
-    {
-        id: 2,
-        name: "Maria Santos",
-        service: "Standard Service",
-        startDate: "2026-07-05",
-        expirationDate: "2026-07-22"
-    },
+/** Persiste a lista de clientes no armazenamento local. */
+export function salvarClientes(clientes) {
+  try {
+    localStorage.setItem(CHAVE_ARMAZENAMENTO, JSON.stringify(clientes));
+    return true;
+  } catch (erro) {
+    console.error("Não foi possível salvar os clientes:", erro);
+    alert("Não foi possível salvar. Verifique o espaço disponível no navegador.");
+    return false;
+  }
+}
 
-    {
-        id: 3,
-        name: "Carlos Oliveira",
-        service: "Premium Service",
-        startDate: "2026-06-01",
-        expirationDate: "2026-07-10"
-    },
-
-    {
-        id: 4,
-        name: "Ana Costa",
-        service: "Basic Service",
-        startDate: "2026-05-01",
-        expirationDate: "2026-06-01"
-    }
-];
+/** Gera identificador único para um novo cadastro. */
+export function criarId() {
+  return globalThis.crypto?.randomUUID?.() || `cli-${Date.now()}-${Math.random().toString(16).slice(2)}`;
+}
