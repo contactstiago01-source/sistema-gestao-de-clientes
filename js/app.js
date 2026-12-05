@@ -93,7 +93,7 @@ function renderizarClientes() {
     </tr>`;
   }).join("");
   elementos.vazio.style.display = lista.length ? "none" : "block";
-  elementos.tabela.parentElement.style.display = lista.length ? "table" : "none";
+  elementos.tabela.style.display = lista.length ? "table-row-group" : "none";
   $("table-count").textContent = `${lista.length} de ${clientes.length} registro(s)`;
   if (window.lucide) window.lucide.createIcons();
 }
