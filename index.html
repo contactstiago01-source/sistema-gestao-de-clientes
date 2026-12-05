@@ -1,580 +1,90 @@
-<!DOCTYPE html>
-
-<html lang="en">
-
+<!doctype html>
+<html lang="pt-BR">
 <head>
-
-```
-<meta charset="UTF-8">
-
-<meta
-    name="viewport"
-    content="width=device-width, initial-scale=1.0"
->
-
-<meta
-    name="description"
-    content="Client Management Automation - Professional client management dashboard with automated status tracking."
->
-
-<title>
-    Client Management Automation
-</title>
-
-<!-- Google Fonts -->
-
-<link
-    rel="preconnect"
-    href="https://fonts.googleapis.com"
->
-
-<link
-    rel="preconnect"
-    href="https://fonts.gstatic.com"
-    crossorigin
->
-
-<link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
-    rel="stylesheet"
->
-
-<!-- Application Styles -->
-
-<link
-    rel="stylesheet"
-    href="css/style.css"
->
-```
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101a35">
+  <meta name="description" content="Sistema de gestão de clientes, contratos, vencimentos e receita. Projeto de automação desenvolvido por Tiago Caetano Melo.">
+  <title>Gestão360 | Gestão inteligente de clientes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script type="module" src="js/app.js"></script>
 </head>
-
 <body>
-
-```
-<!-- =====================================================
-     APPLICATION HEADER
-     ===================================================== -->
-
-<header class="app-header">
-
-    <div class="header-content">
-
-
-        <div class="brand">
-
-
-            <div class="brand-icon">
-
-                <i
-                    data-lucide="shield-check"
-                    aria-hidden="true"
-                ></i>
-
-            </div>
-
-
-            <div>
-
-                <h1>
-                    Client Management Automation
-                </h1>
-
-                <p>
-                    Professional Client Management Dashboard
-                </p>
-
-            </div>
-
-
-        </div>
-
-
-        <div class="header-info">
-
-
-            <div class="header-status">
-
-                <span class="header-status-dot"></span>
-
-                <i
-                    data-lucide="wifi"
-                    aria-hidden="true"
-                ></i>
-
-                <span>
-                    System Online
-                </span>
-
-            </div>
-
-
-            <span class="separator">
-                •
-            </span>
-
-
-            <div class="header-date">
-
-                <i
-                    data-lucide="calendar-days"
-                    aria-hidden="true"
-                ></i>
-
-                <span id="current-date"></span>
-
-            </div>
-
-
-        </div>
-
-
-    </div>
-
-</header>
-
-
-<!-- =====================================================
-     MAIN APPLICATION
-     ===================================================== -->
-
-<main class="container">
-
-
-    <!-- =================================================
-         DASHBOARD
-         ================================================= -->
-
-    <section
-        class="dashboard-section"
-        aria-labelledby="dashboard-title"
-    >
-
-
-        <div class="section-header">
-
-
-            <div>
-
-                <h2 id="dashboard-title">
-                    Dashboard
-                </h2>
-
-                <p>
-                    Overview of your client management
-                </p>
-
-            </div>
-
-
-        </div>
-
-
-        <div class="dashboard-cards">
-
-
-            <!-- TOTAL CLIENTS -->
-
-            <article class="dashboard-card">
-
-
-                <div class="card-icon">
-
-                    <i
-                        data-lucide="users"
-                        aria-hidden="true"
-                    ></i>
-
-                </div>
-
-
-                <div class="card-content">
-
-                    <span class="card-label">
-                        Total Clients
-                    </span>
-
-                    <strong id="total-clients">
-                        0
-                    </strong>
-
-                </div>
-
-
-            </article>
-
-
-            <!-- ACTIVE CLIENTS -->
-
-            <article class="dashboard-card">
-
-
-                <div class="card-icon">
-
-                    <i
-                        data-lucide="badge-check"
-                        aria-hidden="true"
-                    ></i>
-
-                </div>
-
-
-                <div class="card-content">
-
-                    <span class="card-label">
-                        Active
-                    </span>
-
-                    <strong id="active-clients">
-                        0
-                    </strong>
-
-                </div>
-
-
-            </article>
-
-
-            <!-- EXPIRING CLIENTS -->
-
-            <article class="dashboard-card">
-
-
-                <div class="card-icon">
-
-                    <i
-                        data-lucide="clock-3"
-                        aria-hidden="true"
-                    ></i>
-
-                </div>
-
-
-                <div class="card-content">
-
-                    <span class="card-label">
-                        Expiring Soon
-                    </span>
-
-                    <strong id="expiring-clients">
-                        0
-                    </strong>
-
-                </div>
-
-
-            </article>
-
-
-            <!-- EXPIRED CLIENTS -->
-
-            <article class="dashboard-card">
-
-
-                <div class="card-icon">
-
-                    <i
-                        data-lucide="circle-x"
-                        aria-hidden="true"
-                    ></i>
-
-                </div>
-
-
-                <div class="card-content">
-
-                    <span class="card-label">
-                        Expired
-                    </span>
-
-                    <strong id="expired-clients">
-                        0
-                    </strong>
-
-                </div>
-
-
-            </article>
-
-
-        </div>
-
-
-    </section>
-
-
-    <!-- =================================================
-         CLIENT MANAGEMENT
-         ================================================= -->
-
-    <section
-        class="client-management-section"
-        aria-labelledby="client-management-title"
-    >
-
-
-        <div class="section-header">
-
-
-            <div>
-
-                <h2 id="client-management-title">
-                    Client Management
-                </h2>
-
-                <p>
-                    Manage and monitor your clients
-                </p>
-
-            </div>
-
-
-            <button
-                id="add-client-button"
-                class="primary-button"
-                type="button"
-            >
-
-                <i
-                    data-lucide="plus"
-                    aria-hidden="true"
-                ></i>
-
-                <span>
-                    Add Client
-                </span>
-
-            </button>
-
-
-        </div>
-
-
-        <!-- FILTERS -->
-
-        <div class="filters">
-
-
-            <div class="search-box">
-
-
-                <label for="search-client">
-                    Search
-                </label>
-
-
-                <div class="search-input">
-
-
-                    <i
-                        data-lucide="search"
-                        aria-hidden="true"
-                    ></i>
-
-
-                    <input
-                        type="search"
-                        id="search-client"
-                        placeholder="Search by client name..."
-                        autocomplete="off"
-                    >
-
-
-                </div>
-
-
-            </div>
-
-
-            <div class="filter-box">
-
-
-                <label for="status-filter">
-                    Status
-                </label>
-
-
-                <div class="select-input">
-
-
-                    <i
-                        data-lucide="filter"
-                        aria-hidden="true"
-                    ></i>
-
-
-                    <select id="status-filter">
-
-
-                        <option value="all">
-                            All
-                        </option>
-
-
-                        <option value="active">
-                            Active
-                        </option>
-
-
-                        <option value="expiring">
-                            Expiring Soon
-                        </option>
-
-
-                        <option value="expired">
-                            Expired
-                        </option>
-
-
-                    </select>
-
-
-                </div>
-
-
-            </div>
-
-
-        </div>
-
-
-        <!-- CLIENT TABLE -->
-
-        <div class="table-container">
-
-
-            <table>
-
-
-                <thead>
-
-
-                    <tr>
-
-                        <th>
-                            Client
-                        </th>
-
-                        <th>
-                            Service
-                        </th>
-
-                        <th>
-                            Start Date
-                        </th>
-
-                        <th>
-                            Expiration Date
-                        </th>
-
-                        <th>
-                            Status
-                        </th>
-
-                        <th>
-                            Actions
-                        </th>
-
-                    </tr>
-
-
-                </thead>
-
-
-                <tbody id="clients-table-body">
-
-                    <!-- Client data dynamically inserted by JavaScript -->
-
-                </tbody>
-
-
-            </table>
-
-
-            <!-- EMPTY STATE -->
-
-            <div
-                id="empty-state"
-                class="empty-state"
-            >
-
-
-                <div class="empty-state-icon">
-
-                    <i
-                        data-lucide="users-round"
-                        aria-hidden="true"
-                    ></i>
-
-                </div>
-
-
-                <h3>
-                    No clients registered
-                </h3>
-
-
-                <p>
-                    Add your first client to start managing your records.
-                </p>
-
-
-            </div>
-
-
-        </div>
-
-
-    </section>
-
-
-</main>
-
-
-<!-- =====================================================
-     FOOTER
-     ===================================================== -->
-
-<footer class="app-footer">
-
-
-    <p>
-        Client Management Automation
-    </p>
-
-
-    <p>
-        Developed as a web-based automation project.
-    </p>
-
-
-</footer>
-
-
-<!-- =====================================================
-     ICON LIBRARY
-     ===================================================== -->
-
-<script src="https://unpkg.com/lucide@latest"></script>
-
-
-<!-- APPLICATION LOGIC -->
-
-<script
-    type="module"
-    src="js/app.js"
-></script>
-
-
-<!-- INITIALIZE ICONS -->
-
-<script>
-
-    lucide.createIcons();
-
-</script>
-```
-
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="Gestão360 - início">
+        <span class="brand-mark"><i data-lucide="workflow"></i></span>
+        <span><strong>Gestão<span>360</span></strong><small>CONTROLE INTELIGENTE</small></span>
+      </a>
+      <div class="workspace-label">ESPAÇO DE TRABALHO</div>
+      <nav class="side-nav" aria-label="Navegação principal">
+        <a class="nav-link active" href="#visao-geral"><i data-lucide="layout-dashboard"></i> Visão geral</a>
+        <a class="nav-link" href="#clientes"><i data-lucide="users"></i> Clientes</a>
+        <a class="nav-link" href="#indicadores"><i data-lucide="chart-no-axes-combined"></i> Indicadores</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="sidebar-tip"><i data-lucide="lightbulb"></i><strong>Gestão sem complicação</strong><p>Acompanhe contratos, antecipe vencimentos e mantenha seus dados organizados.</p></div>
+        <div class="profile"><div class="avatar">TC</div><div><strong>Administrador</strong><small>Ambiente local</small></div><span class="online-dot"></span></div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="breadcrumb">Painel <span>/</span> <strong>Visão geral</strong></div>
+        <div class="topbar-actions"><span class="today-label" id="current-date"></span><button class="icon-button" id="export-button" title="Exportar clientes em CSV" aria-label="Exportar clientes em CSV"><i data-lucide="download"></i></button><button class="primary-button" id="add-client-button"><i data-lucide="plus"></i> Novo cliente</button></div>
+      </header>
+
+      <section class="welcome-row" id="visao-geral">
+        <div><p class="eyebrow">CENTRAL DE OPERAÇÕES</p><h1>Visão geral</h1><p class="muted">Acompanhe seus clientes e mantenha tudo sob controle.</p></div>
+        <div class="system-pill"><span></span> Sistema operacional</div>
+      </section>
+
+      <section class="metrics-grid" aria-label="Indicadores principais">
+        <article class="metric-card"><div class="metric-top"><span>Total de clientes</span><span class="metric-icon violet"><i data-lucide="users"></i></span></div><strong id="total-clients">0</strong><small>Cadastros na sua base</small></article>
+        <article class="metric-card"><div class="metric-top"><span>Clientes ativos</span><span class="metric-icon green"><i data-lucide="badge-check"></i></span></div><strong id="active-clients">0</strong><small>Contratos em andamento</small></article>
+        <article class="metric-card"><div class="metric-top"><span>Vencem em 7 dias</span><span class="metric-icon amber"><i data-lucide="calendar-clock"></i></span></div><strong id="expiring-clients">0</strong><small>Precisam de acompanhamento</small></article>
+        <article class="metric-card"><div class="metric-top"><span>Contratos vencidos</span><span class="metric-icon red"><i data-lucide="alert-circle"></i></span></div><strong id="expired-clients">0</strong><small>Oportunidades de renovação</small></article>
+      </section>
+
+      <section class="secondary-grid" id="indicadores">
+        <article class="panel revenue-panel"><div class="panel-heading"><div><p class="eyebrow">DESEMPENHO FINANCEIRO</p><h2>Receita mensal estimada</h2></div><span class="panel-icon"><i data-lucide="wallet"></i></span></div><div class="revenue-value" id="monthly-revenue">R$ 0,00</div><p class="muted small">Soma dos valores mensais dos contratos ativos.</p><div class="revenue-foot"><span><i data-lucide="trending-up"></i> Base ativa</span><strong id="revenue-clients">0 clientes</strong></div></article>
+        <article class="panel attention-panel"><div class="panel-heading"><div><p class="eyebrow">AÇÃO RECOMENDADA</p><h2>Central de atenção</h2></div><span class="panel-icon amber"><i data-lucide="bell-ring"></i></span></div><div class="attention-content"><strong id="attention-count">Tudo em dia!</strong><p id="attention-description">Nenhum contrato exige atenção imediata.</p><button class="text-button" id="show-expiring-button">Ver contratos próximos do vencimento <i data-lucide="arrow-right"></i></button></div></article>
+      </section>
+
+      <section class="panel clients-panel" id="clientes">
+        <div class="panel-heading clients-heading"><div><p class="eyebrow">RELACIONAMENTO</p><h2>Gestão de clientes</h2><p class="muted small">Cadastre, pesquise, edite e acompanhe seus contratos.</p></div><button class="secondary-button" id="demo-button"><i data-lucide="wand-sparkles"></i> Inserir demonstração</button></div>
+        <div class="toolbar"><label class="search-field"><i data-lucide="search"></i><input id="search-client" type="search" placeholder="Buscar por nome, e-mail ou serviço..." autocomplete="off"></label><label class="filter-field"><span>Situação</span><select id="status-filter"><option value="all">Todas</option><option value="active">Ativos</option><option value="expiring">Vencendo</option><option value="expired">Vencidos</option></select></label><label class="filter-field"><span>Ordenar por</span><select id="sort-filter"><option value="expiration">Vencimento próximo</option><option value="name">Nome (A–Z)</option><option value="value">Maior valor</option><option value="recent">Mais recentes</option></select></label></div>
+        <div class="table-wrap"><table><thead><tr><th>CLIENTE</th><th>SERVIÇO</th><th>VENCIMENTO</th><th>VALOR MENSAL</th><th>SITUAÇÃO</th><th class="actions-heading">AÇÕES</th></tr></thead><tbody id="clients-table-body"></tbody></table><div class="empty-state" id="empty-state"><span class="empty-icon"><i data-lucide="users-round"></i></span><strong>Nenhum cliente encontrado</strong><p>Adicione um cliente ou ajuste os filtros para visualizar os registros.</p><button class="secondary-button" id="empty-add-button"><i data-lucide="plus"></i> Cadastrar cliente</button></div></div>
+        <div class="table-footer"><span id="table-count">0 registros</span><span>Os dados ficam salvos neste navegador.</span></div>
+      </section>
+
+      <footer class="app-footer"><span><strong>Gestão360</strong> · Projeto de portfólio</span><span>Desenvolvido por <strong>Tiago Caetano Melo</strong> · HTML, CSS e JavaScript</span></footer>
+    </main>
+  </div>
+
+  <dialog class="client-dialog" id="client-dialog" aria-labelledby="dialog-title">
+    <form id="client-form">
+      <div class="dialog-header"><div><p class="eyebrow">CADASTRO E RELACIONAMENTO</p><h2 id="dialog-title">Novo cliente</h2><p class="muted small">Preencha os dados para acompanhar o contrato.</p></div><button type="button" class="icon-button" id="close-dialog" aria-label="Fechar"><i data-lucide="x"></i></button></div>
+      <input type="hidden" id="client-id">
+      <div class="form-grid">
+        <label class="form-field full"><span>Nome completo *</span><input id="client-name" name="name" required maxlength="90" placeholder="Ex.: Maria da Silva"></label>
+        <label class="form-field"><span>WhatsApp / telefone *</span><input id="client-phone" name="phone" required inputmode="tel" maxlength="20" placeholder="(95) 99999-9999"></label>
+        <label class="form-field"><span>E-mail</span><input id="client-email" name="email" type="email" maxlength="120" placeholder="cliente@email.com"></label>
+        <label class="form-field"><span>Serviço / plano *</span><input id="client-service" name="service" required maxlength="70" placeholder="Ex.: Plano mensal"></label>
+        <label class="form-field"><span>Valor mensal (R$) *</span><input id="client-value" name="value" type="number" required min="0" step="0.01" placeholder="49,90"></label>
+        <label class="form-field"><span>Data de início *</span><input id="client-start" name="startDate" type="date" required></label>
+        <label class="form-field"><span>Data de vencimento *</span><input id="client-expiration" name="expirationDate" type="date" required></label>
+        <label class="form-field full"><span>Observações</span><textarea id="client-notes" name="notes" rows="3" maxlength="500" placeholder="Informações adicionais sobre o cliente ou contrato..."></textarea></label>
+      </div>
+      <p class="form-hint">* Campos obrigatórios. As informações são armazenadas localmente no navegador.</p>
+      <div class="dialog-actions"><button type="button" class="secondary-button" id="cancel-dialog">Cancelar</button><button type="submit" class="primary-button"><i data-lucide="save"></i> Salvar cliente</button></div>
+    </form>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script>if (window.lucide) window.lucide.createIcons();</script>
 </body>
-
 </html>
