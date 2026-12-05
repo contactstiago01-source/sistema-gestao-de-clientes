@@ -1,41 +1,46 @@
-# Gestão360 — Gestão inteligente de clientes
+# Gestão de Clientes — Gestão360
 
-Sistema web de gestão de relacionamento e contratos, desenvolvido como projeto de portfólio para demonstrar desenvolvimento Front-end, organização de dados e automação de rotinas administrativas.
+> **Categoria:** Sistemas e soluções comerciais  
+> **Tipo:** Projeto de portfólio aplicado  
+> **Responsável:** Tiago Caetano Melo  
+> **Nome recomendado do repositório:** `gestao-de-clientes`
 
-**Demonstração:** abra o arquivo `index.html` localmente ou publique o repositório com GitHub Pages.
+Sistema web de gestão de clientes, contratos e rotinas administrativas. O projeto demonstra como transformar uma necessidade operacional em uma solução digital organizada, com indicadores, acompanhamento de vencimentos e ferramentas de relacionamento.
 
-## Objetivo do projeto
+## Visão do produto
 
-Centralizar cadastros, acompanhar prazos de contratos e facilitar ações de relacionamento. A aplicação calcula automaticamente a situação de cada contrato e destaca os registros que precisam de atenção.
+O Gestão360 centraliza informações de clientes e contratos em um painel simples. A aplicação identifica contratos que exigem atenção e ajuda o administrador a acompanhar a receita mensal estimada.
 
-## Funcionalidades
+## Funcionalidades implementadas
 
-- Cadastro e edição de clientes com nome, telefone, e-mail, serviço, valor, datas e observações.
-- Exclusão de registros com confirmação.
-- Dashboard com total de clientes, contratos ativos, vencimentos próximos e contratos vencidos.
-- Cálculo automático de status: **Ativo**, **Vencendo** (até 7 dias) e **Vencido**.
-- Indicador de receita mensal estimada com base nos contratos ativos.
-- Busca por nome, e-mail, telefone ou serviço.
+- Cadastro, edição e exclusão de clientes.
+- Registro de nome, telefone, e-mail, serviço, valor, datas e observações.
+- Painel com total de clientes, clientes ativos, vencimentos próximos e contratos vencidos.
+- Classificação automática de contratos: **Ativo**, **Vencendo** (até 7 dias) e **Vencido**.
+- Estimativa de receita mensal a partir dos contratos ativos.
+- Pesquisa por nome, e-mail, telefone ou serviço.
 - Filtros por situação e ordenação por vencimento, nome, valor ou data de cadastro.
-- Atalho para iniciar uma conversa de renovação pelo WhatsApp (com mensagem pré-preenchida).
-- Exportação dos cadastros para CSV, compatível com Excel.
-- Dados demonstrativos para apresentação do sistema.
-- Persistência de dados no navegador com `localStorage`.
-- Interface responsiva, acessível por teclado e adaptada a dispositivos móveis.
+- Atalho de WhatsApp com mensagem de renovação pré-preenchida.
+- Exportação dos registros em CSV, compatível com Excel.
+- Dados fictícios para demonstração.
+- Persistência local no navegador com `localStorage`.
+- Interface responsiva para desktop e dispositivos móveis.
 
-## Tecnologias e conceitos
+## Tecnologias
 
-- **HTML5:** estrutura semântica, formulários e acessibilidade.
-- **CSS3:** layout responsivo, variáveis CSS, componentes e estados visuais.
-- **JavaScript ES Modules:** lógica de negócio, manipulação do DOM, eventos e validação.
-- **Web Storage API:** persistência local.
-- **Blob e URL API:** geração de arquivo CSV no navegador.
-- **Intl API:** formatação de datas e moeda no padrão brasileiro.
+| Tecnologia | Aplicação no projeto |
+|---|---|
+| HTML5 | Estrutura semântica, formulários e acessibilidade |
+| CSS3 | Layout responsivo, identidade visual e componentes |
+| JavaScript ES Modules | Regras de negócio, eventos, validação e DOM |
+| Web Storage API | Persistência dos cadastros no navegador |
+| Blob e URL API | Geração do arquivo CSV |
+| Intl API | Formatação de datas e valores em pt-BR |
 
-## Estrutura do projeto
+## Estrutura de arquivos
 
 ```text
-client-management-automation/
+gestao-de-clientes/
 ├── index.html
 ├── css/
 │   └── style.css
@@ -46,30 +51,35 @@ client-management-automation/
 └── README.md
 ```
 
-## Como executar
+## Executar localmente
 
-1. Clone ou baixe este repositório.
+1. Clone o repositório.
 2. Abra a pasta no Visual Studio Code.
-3. Inicie o arquivo `index.html` com a extensão **Live Server** (recomendado para módulos JavaScript).
-4. Clique em **Inserir demonstração** para carregar dados fictícios ou em **Novo cliente** para cadastrar seus próprios registros.
+3. Inicie o `index.html` com a extensão **Live Server** para executar os módulos JavaScript.
+4. Use **Inserir demonstração** para carregar cadastros fictícios ou **Novo cliente** para começar um cadastro.
 
-Também é possível publicar a pasta raiz com GitHub Pages.
+O projeto também pode ser publicado pelo GitHub Pages usando a branch principal e a pasta raiz.
 
 ## Regras de negócio
 
-- Um contrato é considerado **Vencido** quando a data de vencimento já passou.
-- É considerado **Vencendo** quando faltam de 0 a 7 dias para o vencimento.
-- É considerado **Ativo** quando faltam mais de 7 dias.
-- A receita mensal estimada soma o valor mensal dos contratos ativos.
-- Os dados ficam no armazenamento local do navegador e não são enviados a um servidor.
+- **Vencido:** a data de vencimento já passou.
+- **Vencendo:** faltam de zero a sete dias para o vencimento.
+- **Ativo:** faltam mais de sete dias.
+- **Receita mensal estimada:** soma dos valores dos contratos classificados como ativos.
 
-## Limitações conhecidas e próximos passos
+## Arquitetura e limitações atuais
 
-Esta versão é um protótipo Front-end funcional. O `localStorage` mantém os dados apenas no navegador e no dispositivo em que foram cadastrados. Ainda não há autenticação, banco de dados remoto, sincronização entre usuários, envio automático de mensagens nem integração oficial com a API do WhatsApp.
+Esta entrega é uma aplicação Front-end. Os registros ficam no armazenamento local do navegador e não são sincronizados entre dispositivos. Não há, nesta versão, autenticação, banco de dados remoto, envio automático de mensagens ou integração oficial com WhatsApp Business.
 
-Evoluções possíveis: API REST, banco de dados, autenticação e perfis de acesso, histórico de renovações, notificações agendadas, testes automatizados e integração oficial com WhatsApp Business Platform.
+### Evoluções planejadas
 
-## Autor
+- API e banco de dados para persistência centralizada.
+- Autenticação segura e perfis de acesso.
+- Histórico de pagamentos, renovações e alterações.
+- Notificações programadas para vencimentos.
+- Integração oficial com WhatsApp Business Platform.
+- Testes automatizados e pipeline de integração contínua.
 
-**Tiago Caetano Melo**  
-Projeto de portfólio — Automação, desenvolvimento de sistemas e solução de problemas.
+## Apresentação profissional
+
+Este projeto integra a categoria **Sistemas e soluções comerciais** do portfólio de Tiago Caetano Melo, com foco em automação de processos, organização de informações e resolução de problemas do dia a dia.
